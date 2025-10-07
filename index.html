@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sanduni — Web Designer Portfolio</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-RXf+QSDCUQs6fZt+Y6H0Dqk2bY5G5v2rY0g5u6Y1W7DsGpK5Y8q5J0q5q1hQ2Zz5ZQ5s4+o7yO2eQKXk3b6QxA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <meta name="description" content="Premium portfolio for a web designer — UI/UX, front-end, creative digital experiences.">
+
+  <style>
+    :root{
+      --bg: #0f1115;
+      --card: rgba(255,255,255,0.04);
+      --glass: rgba(255,255,255,0.06);
+      --accent1: #c7b6ff; /* soft lilac */
+      --accent2: #b6ffd9; /* mint */
+      --accent3: #ffd1c3; /* peach */
+      --muted: rgba(255,255,255,0.6);
+      --glass-blur: 14px;
+      --radius: 14px;
+      --ff-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      --ff-heading: "Poppins", sans-serif;
+    }
+    /* Light theme variables */
+    .light {
+      --bg: #f7f8fb;
+      --card: rgba(10,10,10,0.04);
+      --glass: rgba(255,255,255,0.8);
+      --muted: rgba(16,18,20,0.6);
+      color-scheme: light;
+    }
+
+    * {box-sizing: border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(199,182,255,0.06), transparent),
+                  radial-gradient(900px 500px at 90% 90%, rgba(182,255,217,0.03), transparent),
+                  var(--bg);
+      font-family: var(--ff-sans);
+      color: #fff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      overflow-x:hidden;
+    }
+
+    /* Container */
+    .wrap{max-width:1100px;margin:48px auto;padding:24px}
+
+    /* Header */
+    header{
+      display:flex;align-items:center;justify-content:space-between;gap:16px;
+      position:sticky;top:14px;z-index:40;
+      backdrop-filter: blur(var(--glass-blur));
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      border-radius: 12px;
+      padding:10px 14px;
+      box-shadow: 0 6px 24px rgba(2,6,23,0.5);
+    }
+    .logo{display:flex;gap:12px;align-items:center}
+    .logo .mark{
+      width:44px;height:44px;border-radius:10px;
+      background: linear-gradient(135deg,var(--accent1), var(--accent2));
+      display:grid;place-items:center;font-weight:700;color: #0f0f10;font-family:var(--ff-heading)
+    }
+    .nav{display:flex;gap:12px;align-items:center}
+    .nav a{color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:10px;font-weight:600}
+    .nav a:hover{color:white;background:linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02))}
+
+    /* Hero */
+    .hero{
+      display:grid;grid-template-columns: 1fr 420px;gap:28px;align-items:center;margin-top:28px;padding:34px;border-radius:20px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      backdrop-filter: blur(var(--glass-blur));
+      box-shadow: 0 10px 40px rgba(2,6,23,0.6);
+    }
+    .hero-left h1{
+      margin:0;font-family:var(--ff-heading);font-weight:700;font-size:clamp(28px,4vw,44px);line-height:1.02;
+      letter-spacing:-0.02em;
+      color:linear-gradient(90deg,var(--accent1),var(--accent2));
+    }
+    .type-wrap{display:flex;gap:12px;align-items:center;margin-top:12px}
+    .tagline{color:var(--muted);font-weight:500}
+    .cta{display:flex;gap:12px;margin-top:20px}
+    .btn{
+      padding:12px 18px;border-radius:12px;font-weight:700;border:0;cursor:pointer;
+      background:linear-gradient(90deg,var(--accent1),var(--accent2));
+      color:#0a0a0a;box-shadow: 0 6px 22px rgba(120,100,255,0.12);
+    }
+    .btn.alt{
+      background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)
+    }
+    .hero-right{
+      position:relative;height:380px;border-radius:12px;overflow:hidden;display:grid;place-items:center;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+    .portrait{
+      width:220px;height:220px;border-radius:20px;display:grid;place-items:center;font-weight:700;
+      background: linear-gradient(135deg,var(--accent2),var(--accent3)); color:#0a0a0a;font-family:var(--ff-heading);
+      transform: translateY(0);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+
+    /* Sections */
+    section{margin-top:34px;padding:28px;border-radius:14px;background:var(--card);backdrop-filter: blur(var(--glass-blur))}
+    h2{font-family:var(--ff-heading);margin:0 0 12px 0;font-size:20px}
+    p.lead{color:var(--muted);margin:0 0 18px 0}
+
+    /* Projects grid */
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+    .card{padding:14px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);cursor:pointer;transition:transform .28s, box-shadow .28s;border:1px solid rgba(255,255,255,0.03)}
+    .card:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(0,0,0,0.6)}
+    .card img{width:100%;height:140px;object-fit:cover;border-radius:8px;margin-bottom:12px}
+
+    /* Skills */
+    .skill{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+    .skill .meta{display:flex;justify-content:space-between;font-weight:600;color:var(--muted)}
+    .bar{height:10px;border-radius:999px;background:linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));overflow:hidden}
+    .bar > i{display:block;height:100%;border-radius:999px;width:0%;transition:width 1.2s cubic-bezier(.2,.9,.2,1);}
+
+    /* Testimonials carousel */
+    .testi-wrap{position:relative;overflow:hidden}
+    .testi-list{display:flex;gap:12px;transition:transform .5s ease}
+    .testi{min-width:300px;padding:14px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent)}
+
+    /* Contact */
+    form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    input,textarea{padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;font-size:15px}
+    textarea{grid-column:1/-1;min-height:120px;resize:vertical}
+    .submit-row{grid-column:1/-1;display:flex;justify-content:flex-end}
+
+    /* Footer */
+    footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;margin-top:18px;border-radius:12px}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr; padding:20px}
+      .hero-right{height:320px}
+      form{grid-template-columns:1fr}
+    }
+
+    /* Custom cursor */
+    .cursor{
+      width:14px;height:14px;border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:screen;
+      background:linear-gradient(90deg,var(--accent1),var(--accent2));box-shadow:0 4px 20px rgba(0,0,0,0.35);
+    }
+
+    /* small utilities */
+    .muted{color:var(--muted)}
+    .chips{display:flex;gap:8px;flex-wrap:wrap}
+    .chip{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.03);font-weight:600}
+
+    /* Modal */
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,0.6);display:none;align-items:center;justify-content:center;z-index:100}
+    .modal.open{display:flex}
+    .modal .inner{width:90%;max-width:900px;background:var(--bg);padding:22px;border-radius:14px;border:1px solid rgba(255,255,255,0.04)}
+
+    /* subtle parallax bg shapes */
+    .bg-shape{position:fixed;right:-120px;top:60px;width:480px;height:480px;border-radius:48%;filter:blur(80px);opacity:0.35;z-index:0;pointer-events:none;background:linear-gradient(135deg,var(--accent3),var(--accent1))}
+    .bg-shape2{left:-160px;bottom:-120px;width:420px;height:420px;border-radius:48%;filter:blur(120px);opacity:0.25;background:linear-gradient(135deg,var(--accent2),var(--accent1));}
+
+    /* small animation */
+    [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease}
+    [data-reveal].show{opacity:1;transform:translateY(0)}
+  </style>
+</head>
+<body>
+
+  <div class="bg-shape" aria-hidden="true"></div>
+  <div class="bg-shape2" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <header>
+      <div class="logo">
+        <div class="mark">Sanduni</div>
+        <div>
+          <div style="font-weight:700">Sanduni Rashmika</div>
+          <div style="font-size:12px;color:var(--muted)">UI/UX · Front-end · Creative Experiences</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a href="#work">Work</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+        <button id="themeToggle" class="btn alt" title="Toggle theme">Toggle</button>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <main class="hero" id="top">
+      <div class="hero-left">
+        <h1 data-reveal>Hi,I'm Sanduni...A Software Engineer</h1>
+
+        <div class="type-wrap" data-reveal>
+          <div class="tagline">Hi — I'm <strong>Sanduni</strong>, a <span id="typed">UI/UX Designer</span> focused on building delightful interfaces.</div>
+        </div>
+
+        <div class="cta" data-reveal>
+          <button class="btn" onclick="document.getElementById('work').scrollIntoView({behavior:'smooth'})">View My Work</button>
+          <a class="btn alt" href="#contact">Let's Collaborate</a>
+          <a class="btn alt" href="#" download="YOUR_NAME_CV.pdf" style="text-decoration:none">Download CV</a>
+        </div>
+
+        <div style="margin-top:18px" data-reveal>
+          <div class="chips">
+            <div class="chip">Figma</div>
+            <div class="chip">React</div>
+            <div class="chip">Webflow</div>
+            <div class="chip">HTML · CSS · JS</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-right" aria-hidden="false">
+        <!-- Portrait card + Three.js orbital -->
+        <div class="portrait" id="portrait">YOUR<br>PORTRAIT</div>
+        <!-- Three.js canvas -->
+        <canvas id="three-canvas" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:0.12"></canvas>
+      </div>
+    </main>
+
+    <!-- ABOUT -->
+    <section id="about" data-reveal>
+      <h2>About</h2>
+      <p class="lead">I'm a product-minded designer who blends visual craft with front-end engineering. I design in Figma and prototype in React, building experiences that are beautiful and usable.</p>
+      <div style="display:flex;gap:18px;flex-wrap:wrap">
+        <div style="flex:1;min-width:220px">
+          <h3 style="margin:0 0 10px 0">Design Philosophy</h3>
+          <p class="muted">I focus on clarity, accessibility, and systems. I create systems that scale — design tokens, responsive patterns, and interaction guidelines.</p>
+        </div>
+        <div style="flex:1;min-width:220px">
+          <h3 style="margin:0 0 10px 0">Tools</h3>
+          <p class="muted">Figma · Adobe XD · Webflow · React · Three.js · Lottie · Git</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="work" data-reveal>
+      <h2>Selected Projects</h2>
+      <p class="lead">Case studies — process, decisions, and measurable outcomes.</p>
+
+      <div class="grid">
+        <!-- Project card 1 -->
+        <div class="card" onclick="openCase(1)">
+          <img src="https://picsum.photos/seed/p1/800/600" alt="Project screenshot">
+          <div style="font-weight:700">Marketplace Redesign</div>
+          <div class="muted" style="font-size:13px">E-commerce — UX improvements + conversion lift</div>
+        </div>
+
+        <!-- Project card 2 -->
+        <div class="card" onclick="openCase(2)">
+          <img src="https://picsum.photos/seed/p2/800/600" alt="Project screenshot">
+          <div style="font-weight:700">Healthcare Dashboard</div>
+          <div class="muted" style="font-size:13px">Data-heavy interface, accessibility-first</div>
+        </div>
+
+        <!-- Project card 3 -->
+        <div class="card" onclick="openCase(3)">
+          <img src="https://picsum.photos/seed/p3/800/600" alt="Project screenshot">
+          <div style="font-weight:700">Brand Site & Storytelling</div>
+          <div class="muted" style="font-size:13px">Interactive storytelling and micro-interactions</div>
+        </div>
+
+        <!-- Project card 4 -->
+        <div class="card" onclick="openCase(4)">
+          <img src="https://picsum.photos/seed/p4/800/600" alt="Project screenshot">
+          <div style="font-weight:700">Mobile App Concept</div>
+          <div class="muted" style="font-size:13px">Prototype and motion design</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" data-reveal>
+      <h2>Skills & Services</h2>
+      <p class="lead">Design + technical stack, delivered end-to-end.</p>
+
+      <div style="display:grid;grid-template-columns:1fr 320px;gap:18px">
+        <div>
+          <h3 style="margin-top:6px">Design Skills</h3>
+          <div class="skill">
+            <div class="meta"><span>UI Design</span><span>90%</span></div>
+            <div class="bar"><i style="background:linear-gradient(90deg,var(--accent1),var(--accent2))" data-fill="90"></i></div>
+          </div>
+          <div class="skill">
+            <div class="meta"><span>UX Research</span><span>82%</span></div>
+            <div class="bar"><i style="background:linear-gradient(90deg,var(--accent2),var(--accent3))" data-fill="82"></i></div>
+          </div>
+          <div class="skill">
+            <div class="meta"><span>Branding</span><span>75%</span></div>
+            <div class="bar"><i style="background:linear-gradient(90deg,var(--accent3),var(--accent1))" data-fill="75"></i></div>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="margin-top:6px">Technical Skills</h3>
+          <div class="skill">
+            <div class="meta"><span>HTML / CSS</span><span>95%</span></div>
+            <div class="bar"><i style="background:linear-gradient(90deg,var(--accent1),var(--accent3))" data-fill="95"></i></div>
+          </div>
+          <div class="skill">
+            <div class="meta"><span>JavaScript / React</span><span>88%</span></div>
+            <div class="bar"><i style="background:linear-gradient(90deg,var(--accent2),var(--accent1))" data-fill="88"></i></div>
+          </div>
+          <div class="skill">
+            <div class="meta"><span>Three.js / Motion</span><span>68%</span></div>
+            <div class="bar"><i style="background:linear-gradient(90deg,var(--accent3),var(--accent2))" data-fill="68"></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section data-reveal>
+      <h2>Testimonials</h2>
+      <div class="testi-wrap">
+        <div class="testi-list" id="testiList" style="transform:translateX(0)">
+          <div class="testi">
+            <strong>“A design partner who uplifts the product.”</strong>
+            <p class="muted">— Product Lead, Acme Inc. (Conversion uplift 18%)</p>
+          </div>
+          <div class="testi">
+            <strong>“Delivered a clear design system and shipped fast.”</strong>
+            <p class="muted">— Head of Design, Fintech Co.</p>
+          </div>
+          <div class="testi">
+            <strong>“Thoughtful, detail-oriented, and proactive.”</strong>
+            <p class="muted">— CEO, HealthTech</p>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:12px;display:flex;gap:8px">
+        <button class="btn alt" id="prevTesti"><i class="fa fa-chevron-left"></i></button>
+        <button class="btn alt" id="nextTesti"><i class="fa fa-chevron-right"></i></button>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" data-reveal>
+      <h2>Contact</h2>
+      <p class="lead">Interested in working together or want to chat about a project? Drop a message.</p>
+
+      <form id="contactForm" onsubmit="event.preventDefault(); sendMessage();">
+        <input type="text" id="name" placeholder="Your name" required>
+        <input type="email" id="email" placeholder="Email" required>
+        <input type="text" id="subject" placeholder="Subject">
+        <textarea id="message" placeholder="Tell me about the project..." required></textarea>
+
+        <div class="submit-row">
+          <button class="btn" type="submit">Send Message</button>
+        </div>
+      </form>
+
+      <div style="margin-top:16px;display:flex;gap:12px;align-items:center">
+        <a class="muted" href="#" title="LinkedIn"><i class="fa-brands fa-linkedin fa-lg"></i></a>
+        <a class="muted" href="#" title="Dribbble"><i class="fa-brands fa-dribbble fa-lg"></i></a>
+        <a class="muted" href="#" title="Behance"><i class="fa-brands fa-behance fa-lg"></i></a>
+        <a class="muted" href="#" title="GitHub"><i class="fa-brands fa-github fa-lg"></i></a>
+      </div>
+    </section>
+
+    <footer>
+      <div class="muted">© <span id="year"></span> Rashmika — Made with ❤</div>
+      <div class="muted">Built with Figma · React-ready · Three.js</div>
+    </footer>
+
+  </div>
+
+  <!-- Modal for case studies -->
+  <div class="modal" id="modal">
+    <div class="inner" role="dialog" aria-modal="true">
+      <button onclick="closeModal()" style="float:right" class="btn alt"><i class="fa fa-times"></i></button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- custom cursor -->
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+
+  <!-- Scripts -->
+  <!-- Three.js (for a subtle 3D orb in hero) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r154/three.min.js" integrity="sha512-Wp3rRrcX2Uq6u7s/8t0i4kVtq5kTQ2s83qZcGqI4q7wsTsb9bqg9dQ8vzgf3g6E1wdQ6wz9e6nKkY5o3bxtwVg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <script>
+    // Small helpers
+    const $ = (s) => document.querySelector(s);
+    const $$ = (s) => document.querySelectorAll(s);
+
+    // Theme toggle
+    const themeToggle = $('#themeToggle');
+    themeToggle.addEventListener('click', () => {
+      document.documentElement.classList.toggle('light');
+      // adjust muted colors for accessibility
+    });
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Simple typing cycle for hero
+    const types = ["UI/UX Designer", "Front-end Developer", "Product-friendly Designer", "Motion & Interaction Enthusiast"];
+    let ti = 0, char = 0, forward = true;
+    const typedEl = document.getElementById('typed');
+    setInterval(() => {
+      if (!typedEl) return;
+      const full = types[ti];
+      if (forward) {
+        char++;
+        if (char >= full.length) { forward = false; setTimeout(()=>forward=false,800) }
+      } else {
+        char--;
+        if (char <= 0) { ti = (ti+1)%types.length; forward = true; }
+      }
+      typedEl.textContent = full.slice(0,char);
+    }, 80);
+
+    // Scroll reveal & parallax
+    const revealEls = document.querySelectorAll('[data-reveal]');
+    function onScrollReveal(){
+      const top = window.scrollY + window.innerHeight;
+      revealEls.forEach(el=>{
+        if (top - 80 > el.getBoundingClientRect().top + window.scrollY) el.classList.add('show');
+      });
+      // parallax shapes
+      const shape1 = document.querySelector('.bg-shape');
+      const shape2 = document.querySelector('.bg-shape2');
+      const sc = window.scrollY;
+      if (shape1) shape1.style.transform = `translateY(${sc * -0.08}px)`;
+      if (shape2) shape2.style.transform = `translateY(${sc * -0.05}px)`;
+    }
+    window.addEventListener('scroll', onScrollReveal);
+    window.addEventListener('load', onScrollReveal);
+
+    // Skill bars animate when visible
+    function animateSkillBars(){
+      document.querySelectorAll('.bar i').forEach(i=>{
+        const fill = i.getAttribute('data-fill') || 60;
+        const rect = i.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.85){
+          i.style.width = fill + '%';
+        }
+      });
+    }
+    window.addEventListener('scroll', animateSkillBars);
+    window.addEventListener('load', animateSkillBars);
+
+    // Testimonials carousel
+    const testiList = $('#testiList');
+    let testiIndex = 0;
+    const testiCount = testiList ? testiList.children.length : 0;
+    $('#nextTesti').addEventListener('click', ()=>{ testiIndex = Math.min(testiIndex+1, testiCount-1); updateTesti(); });
+    $('#prevTesti').addEventListener('click', ()=>{ testiIndex = Math.max(testiIndex-1, 0); updateTesti(); });
+    function updateTesti(){ testiList.style.transform = `translateX(-${testiIndex * 320}px)`; }
+
+    // Contact form (frontend only)
+    function sendMessage(){
+      const name = $('#name').value.trim();
+      const email = $('#email').value.trim();
+      const subject = $('#subject').value.trim();
+      const msg = $('#message').value.trim();
+      if (!name || !email || !msg) {
+        alert('Please fill required fields.');
+        return;
+      }
+      // Simulate send
+      alert('Thanks, ' + name + '! Your message has been received (demo). Replace this with your backend or email handler.');
+      document.getElementById('contactForm').reset();
+    }
+
+    // Modal case studies
+    const cases = {
+      1: {
+        title: "Marketplace Redesign — Case Study",
+        img: "https://picsum.photos/seed/p1/1200/700",
+        body: `<p><strong>Problem:</strong> High drop-off in checkout flow.</p>
+               <p><strong>Approach:</strong> Research, redesigned checkout, simplified taxonomy and introduced progressive disclosure.</p>
+               <p><strong>Result:</strong> +18% conversion within 8 weeks. Built a component library for reuse.</p>`
+      },
+      2: {
+        title: "Healthcare Dashboard — Case Study",
+        img: "https://picsum.photos/seed/p2/1200/700",
+        body: `<p><strong>Problem:</strong> Complex data visualization creating cognitive load.</p><p><strong>Approach:</strong> Re-architected information hierarchy, introduced micro-interactions and accessible color contrast.</p><p><strong>Result:</strong> Reduced task time by 30% and improved user satisfaction scores.</p>`
+      },
+      3: {
+        title: "Brand Site & Storytelling — Case Study",
+        img: "https://picsum.photos/seed/p3/1200/700",
+        body: `<p><strong>Problem:</strong> Brand lacked cohesion online.</p><p><strong>Approach:</strong> Visual system, motion language, and editorial templates. Implemented Lottie micro-animations.</p><p><strong>Result:</strong> Increased engagement and dwell time.</p>`
+      },
+      4: {
+        title: "Mobile App Concept — Case Study",
+        img: "https://picsum.photos/seed/p4/1200/700",
+        body: `<p><strong>Problem:</strong> Low onboarding completion.</p><p><strong>Approach:</strong> Gamified onboarding with clear progress and reduced steps.</p><p><strong>Result:</strong> Onboarding completion improved +24% in prototype tests.</p>`
+      }
+    };
+    function openCase(id){
+      const modal = $('#modal');
+      const content = $('#modalContent');
+      const c = cases[id];
+      if (!c) return;
+      content.innerHTML = `<h2>${c.title}</h2><img src="${c.img}" alt="" style="width:100%;border-radius:8px;margin:12px 0"><div style="color:var(--muted)">${c.body}</div>`;
+      modal.classList.add('open');
+    }
+    function closeModal(){ $('#modal').classList.remove('open'); }
+
+    // Modal close on backdrop
+    $('#modal').addEventListener('click', (e)=>{ if (e.target === $('#modal')) closeModal(); });
+
+    // Custom cursor
+    const cursor = $('#cursor');
+    document.addEventListener('mousemove', (e)=>{
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+    });
+    // Grow cursor on interactive elements
+    ['a','button','.card','.btn'].forEach(sel=>{
+      document.querySelectorAll(sel).forEach(el=>{
+        el.addEventListener('mouseenter', ()=> cursor.style.transform = 'translate(-50%,-50%) scale(2)');
+        el.addEventListener('mouseleave', ()=> cursor.style.transform = 'translate(-50%,-50%) scale(1)');
+      });
+    });
+
+    // Three.js subtle orb in hero
+    (function initThree(){
+      const canvas = document.getElementById('three-canvas');
+      if (!canvas) return;
+      const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(40, canvas.clientWidth / canvas.clientHeight, 0.1, 1000);
+      camera.position.z = 3.2;
+
+      const light = new THREE.DirectionalLight(0xffffff, 1);
+      light.position.set(5,5,5);
+      scene.add(light);
+      const amb = new THREE.AmbientLight(0xffffff, 0.6); scene.add(amb);
+
+      const geom = new THREE.IcosahedronGeometry(1.1, 2);
+      const mat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness:0.4, metalness:0.2, transparent:true, opacity:0.95 });
+      const mesh = new THREE.Mesh(geom, mat);
+      scene.add(mesh);
+
+      renderer.setPixelRatio(window.devicePixelRatio);
+      function onResize(){
+        const rect = canvas.getBoundingClientRect();
+        renderer.setSize(rect.width, rect.height, false);
+        camera.aspect = rect.width / rect.height;
+        camera.updateProjectionMatrix();
+      }
+      onResize();
+      window.addEventListener('resize', onResize);
+
+      let t = 0;
+      function animate(){
+        t += 0.01;
+        mesh.rotation.x = t * 0.4;
+        mesh.rotation.y = t * 0.6;
+        mesh.rotation.z = Math.sin(t) * 0.2;
+        renderer.render(scene, camera);
+        requestAnimationFrame(animate);
+      }
+      animate();
+    })();
+
+    // Accessibility: keyboard close modal
+    document.addEventListener('keydown', (e)=>{ if (e.key === 'Escape') closeModal(); });
+
+    // Small: ensure portrait has a nicer placeholder
+    (function portraitText(){
+      const p = document.getElementById('portrait');
+      p.style.fontSize = '22px';p.style.textAlign='center';p.style.lineHeight='1.1';
+    })();
+
+    // ensure initial reveal fires
+    window.dispatchEvent(new Event('load'));
+  </script>
+</body>
+</html>
